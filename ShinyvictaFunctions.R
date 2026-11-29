@@ -6,12 +6,12 @@ library(DT)
 
 # Plotting function for Metrics
 plot_metric = function(data, metric) {
-  metric_col = switch(metric,
+  metric_col = switch(metric, # maps a short label to the actual value it stands for to simplify coding, "label" = "actual"
                       "views" = "view_count",
                       "likes" = "like_count",
                       "comments" = "comment_count",
                       "engagement" = "engagement")
-  y_label = switch(metric,
+  y_label = switch(metric, # maps a short label to the actual value it stands for to simplify coding, "label" = "actual"
                    "views" = "Total Views (Thousands)",
                    "likes" = "Total Likes (Thousands)",
                    "comments" = "Total Comments (Thousands)",
@@ -28,7 +28,9 @@ plot_metric = function(data, metric) {
       summarise(total = sum(.data[[metric_col]], na.rm = TRUE)) %>%
       ungroup()
   }
-  
+
+  # Plots total likes, views, comments, and average engagement by month
+  # Overlays accompanying smooth line to visualize trajectory alongside scale
   p = ggplot(plot_data, aes(x = year_month, y = total)) +
     geom_line(color = "red", size = 1) +
     geom_point(color = "blue", size = 2) +
@@ -49,12 +51,12 @@ plot_metric = function(data, metric) {
 
 # Table function for a single metric
 table_metric = function(data, metric, unique_tags) {
-  metric_col = switch(metric,
+  metric_col = switch(metric, # maps a short label to the actual value it stands for to simplify coding, "label" = "actual"
                       "views" = "view_count",
                       "likes" = "like_count",
                       "comments" = "comment_count",
                       "engagement" = "engagement")
-  metric_label = switch(metric,
+  metric_label = switch(metric, # maps a short label to the actual value it stands for to simplify coding, "label" = "actual"
                         "views" = "Views",
                         "likes" = "Likes",
                         "comments" = "Comments",
