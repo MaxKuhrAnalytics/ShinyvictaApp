@@ -8,6 +8,18 @@ The app helps creators, fans, and analyists understand channel performance by tr
 
 More information about the data collected can be viewed in the Data tab.
 
+## Code Directory
+
+"FetchYoutubeData.ipynb" - Jupyter Notebook formatted code that fetches video data using Youtube API and relevant libraries.
+
+"ShinyvictaFunctions.R" - R code defining functions used to graph and list video data.
+
+"app.R" - R code for RShiny application.
+
+"deployApp.R" - R code for deploying application.
+
+"sinvicta_videos_2021_2025.csv" - CSV format of unique videos with variables.
+
 ## How to Use
 
 User Input:
